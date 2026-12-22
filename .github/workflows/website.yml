@@ -79,5 +79,5 @@ jobs:
           PREVIEW_SITE: hoesch
           PREVIEW_BRANCH: main
         run: |
-          echo '7f080d2271de936c8bc404b1371deecf1ab64b4924c00487b7bb4499c4b02f4a  .github/scripts/upload.mjs' | sha256sum --check
+          echo '779a079755d88881c590828974aae3ef7418a700f434b1a8dfd13ae90c4c6b9c  .github/scripts/upload.mjs' | sha256sum --check
           node .github/scripts/upload.mjs

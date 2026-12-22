@@ -80,8 +80,39 @@ for (let n = 0; n * size < total; n += 4) {
 }
 await put('commit', JSON.stringify({ files, total }));
 const link = origin + (pr ? '/_review/' + number : '/');
-for (const p of ['/', '/_version', '/index.html'])
-  assert.equal((await fetch(origin + p, { redirect: 'manual' })).status, 401);
+const probes = new Set(['/', '/_version', '/index.html', new URL(link).pathname]);
+for (const p of probes) assert.equal((await fetch(origin + p, { redirect: 'manual' })).status, 401);
+// The same short-lived identity may only read this exact deployed commit.
+const proof = await fetch(origin + '/_version', {
+  headers: { Authorization: 'Bearer ' + jwt },
+  redirect: 'error',
+});
+assert.equal(proof.status, 200);
+assert.equal((await proof.json()).sha, env.GITHUB_SHA);
+const examples = [
+  '/index.html',
+  ...Object.keys(files)
+    .filter((k) => k.endsWith('.html') && k != '/index.html')
+    .slice(0, 2),
+];
+const asset = Object.keys(files).find((k) => /\.(?:css|js|webp|svg)$/.test(k));
+if (asset) examples.push(asset);
+if (site === 'loistl') examples.push('/kontakt/index.html', '/__release.json');
+for (const key of new Set(examples)) {
+  const suffix = key.replace(/index[.]html$/, '');
+  const response = await fetch(origin + suffix.split('/').map(encodeURIComponent).join('/'), {
+    headers: { Authorization: 'Bearer ' + jwt },
+    redirect: 'error',
+  });
+  assert.equal(response.status, 200, key);
+  assert.equal(response.headers.get('X-Preview-Commit'), env.GITHUB_SHA);
+  assert.match(response.headers.get('X-Robots-Tag'), /noindex/);
+  const [offset, length] = files[key];
+  assert.ok(
+    Buffer.from(await response.arrayBuffer()).equals(data.subarray(offset, offset + length)),
+    key,
+  );
+}
 await fs.appendFile(
   env.GITHUB_STEP_SUMMARY,
   '[Geschützte Vorschau](' +
