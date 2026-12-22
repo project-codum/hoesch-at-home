@@ -38,18 +38,25 @@ jobs:
           npm run lint
           npm run check
           npm test
-          BASE_PATH="/${{ github.event.repository.name }}" SITE_URL="https://${{ github.repository_owner }}.github.io" npm run build
+          BASE_PATH="/" SITE_URL="https://stay.hoeschathome.de" npm run build
           test -s dist/index.html
-          grep -Fq '/${{ github.event.repository.name }}/_astro/' dist/index.html
+          grep -Fq '/_astro/' dist/index.html
           npm run build
       - name: Hand off static files for the exact run
         if: >-
           (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
-          (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]')
+          (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.user.type == 'User' && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association) && !startsWith(github.head_ref, 'dependabot/'))
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: website-${{ github.sha }}
-          path: dist
+          path: |
+            dist
+            !dist/**/*.map
+            !dist/**/*.{pem,env,key,sql,sqlite}
+            !dist/**/_worker.js
+            !dist/**/_headers
+            !dist/**/_redirects
+            !dist/**/_routes.json
           retention-days: 1
           if-no-files-found: error
           overwrite: true
@@ -58,12 +65,13 @@ jobs:
     needs: checks
     if: >-
       (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
-      (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]')
+      (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.user.type == 'User' && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association) && !startsWith(github.head_ref, 'dependabot/'))
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
       contents: read
       id-token: write
+      pull-requests: read
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -74,10 +82,20 @@ jobs:
         with:
           name: website-${{ github.sha }}
           path: preview-site
+      - name: Only transfer the current integration or PR revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            test "$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" --jq 'select(.state=="open") | .merge_commit_sha')" = "$GITHUB_SHA"
+          else
+            test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$GITHUB_SHA"
+          fi
       - name: Upload static files without running application code
         env:
           PREVIEW_SITE: hoesch
           PREVIEW_BRANCH: main
         run: |
-          echo '779a079755d88881c590828974aae3ef7418a700f434b1a8dfd13ae90c4c6b9c  .github/scripts/upload.mjs' | sha256sum --check
+          echo 'd6b496863bd37560fee2a4e76e6af9ed16b839ac085f31006bf01e1cb3490ee2  .github/scripts/upload.mjs' | sha256sum --check
           node .github/scripts/upload.mjs
