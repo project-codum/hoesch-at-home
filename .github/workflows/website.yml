@@ -42,17 +42,26 @@ jobs:
           test -s dist/index.html
           grep -Fq '/_astro/' dist/index.html
           grep -Fq 'https://stay.hoeschathome.de' dist/index.html
+      - name: Reject sensitive files and symlinks before artifact upload
+        run: |
+          test -d dist
+          rejected=$(find dist \( -type l -o -iname '*.env*' -o -iname '*.pem' -o -iname '*.key' -o -iname '*.sql' -o -iname '*.sqlite*' \) -print -quit)
+          test -z "$rejected"
       - name: Hand off static files for the exact run
         if: >-
           (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
-          (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.user.type == 'User' && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association) && !startsWith(github.head_ref, 'dependabot/'))
+          (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.user.type == 'User' && !endsWith(github.actor, '[bot]') && !endsWith(github.triggering_actor, '[bot]') && (github.event.pull_request.user.login == 'marlonsimondietrich' || contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association)) && !startsWith(github.head_ref, 'dependabot/'))
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: website-${{ github.sha }}
           path: |
             dist
             !dist/**/*.map
-            !dist/**/*.{pem,env,key,sql,sqlite}
+            !dist/**/*.pem
+            !dist/**/*.env
+            !dist/**/*.key
+            !dist/**/*.sql
+            !dist/**/*.sqlite
             !dist/**/_worker.js
             !dist/**/_headers
             !dist/**/_redirects
@@ -65,7 +74,7 @@ jobs:
     needs: checks
     if: >-
       (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
-      (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.user.type == 'User' && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association) && !startsWith(github.head_ref, 'dependabot/'))
+      (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.user.type == 'User' && !endsWith(github.actor, '[bot]') && !endsWith(github.triggering_actor, '[bot]') && (github.event.pull_request.user.login == 'marlonsimondietrich' || contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association)) && !startsWith(github.head_ref, 'dependabot/'))
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -97,5 +106,5 @@ jobs:
           PREVIEW_SITE: hoesch
           PREVIEW_BRANCH: main
         run: |
-          echo 'd6b496863bd37560fee2a4e76e6af9ed16b839ac085f31006bf01e1cb3490ee2  .github/scripts/upload.mjs' | sha256sum --check
+          echo 'd7a101f462d69ace0a173991e18c19e50cf7dc6c665cdef4274de3fed2021505  .github/scripts/upload.mjs' | sha256sum --check
           node .github/scripts/upload.mjs
