@@ -10,17 +10,23 @@
 
 @layer base {
   body {
-    @apply antialiased text-slate-900;
+    @apply text-slate-900 antialiased;
     line-height: 1.6;
-    font-family: "Inter", sans-serif;
+    font-family: 'Inter', sans-serif;
     font-weight: 200;
     background-color: #fffcf0;
   }
 }
 
 @layer utilities {
-  .section-spacing { padding-block: var(--space-section); }
-  .container-responsive { margin-inline: auto; width: min(100%, 72rem); padding-inline: clamp(1.25rem, 4vw, 2.5rem); }
+  .section-spacing {
+    padding-block: var(--space-section);
+  }
+  .container-responsive {
+    margin-inline: auto;
+    width: min(100%, 72rem);
+    padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+  }
 }
 
 @layer components {
@@ -30,7 +36,7 @@
   }
 
   .image-overlay::after {
-    content: "";
+    content: '';
     position: absolute;
     inset: 0;
     background: rgba(173, 84, 50, 0.2);
@@ -62,7 +68,8 @@
   }
 
   .media-tile {
-    background-image: linear-gradient(rgba(173, 84, 50, 0.18), rgba(173, 84, 50, 0.18)), var(--media-image);
+    background-image:
+      linear-gradient(rgba(173, 84, 50, 0.18), rgba(173, 84, 50, 0.18)), var(--media-image);
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -127,7 +134,12 @@
   }
 
   .decorative-block--photo {
-    background-image: linear-gradient(var(--decor-overlay, rgba(173, 84, 50, 0.2)), var(--decor-overlay, rgba(173, 84, 50, 0.2))), var(--decor-image);
+    background-image:
+      linear-gradient(
+        var(--decor-overlay, rgba(173, 84, 50, 0.2)),
+        var(--decor-overlay, rgba(173, 84, 50, 0.2))
+      ),
+      var(--decor-image);
     background-size: cover;
     background-position: center 80%;
     background-repeat: no-repeat;
@@ -260,164 +272,140 @@
   }
 }
 
-
 .hero {
-position: relative;
-height: 520px;
-overflow: hidden;
+  position: relative;
+  height: 520px;
+  overflow: hidden;
 
-
-/* Primary control for the image's Y position.
+  /* Primary control for the image's Y position.
 Larger value = image sits higher (because we anchor from bottom). */
---foreground-y: 80px;
+  --foreground-y: 80px;
 }
-
 
 /* Background SVG */
 .scene {
-width: 100%;
-height: 100%;
-display: block;
+  width: 100%;
+  height: 100%;
+  display: block;
 }
-
 
 /* Foreground image layered above the SVG */
 .foreground-image {
-position: absolute;
-left: 50%;
-bottom: var(--foreground-y);
-transform: translateX(-50%);
-z-index: 10;
+  position: absolute;
+  left: 50%;
+  bottom: var(--foreground-y);
+  transform: translateX(-50%);
+  z-index: 10;
 
+  /* Keep image proportional */
+  max-height: 75%;
+  width: auto;
+  height: auto;
 
-/* Keep image proportional */
-max-height: 75%;
-width: auto;
-height: auto;
-
-
-/* Prevent accidental selection/drag for background-like usage */
-user-select: none;
--webkit-user-drag: none;
+  /* Prevent accidental selection/drag for background-like usage */
+  user-select: none;
+  -webkit-user-drag: none;
 }
-
 
 /* Media queries */
 @media (max-width: 1024px) {
-.hero {
-height: 460px;
---foreground-y: 60px;
-}
+  .hero {
+    height: 460px;
+    --foreground-y: 60px;
+  }
 
-
-.foreground-image {
-max-height: 70%;
+  .foreground-image {
+    max-height: 70%;
+  }
 }
-}
-
 
 @media (max-width: 768px) {
-.hero {
-height: 420px;
---foreground-y: 45px;
-}
+  .hero {
+    height: 420px;
+    --foreground-y: 45px;
+  }
 
-
-.foreground-image {
-max-height: 62%;
+  .foreground-image {
+    max-height: 62%;
+  }
 }
-}
-
 
 @media (max-width: 480px) {
-.hero {
-height: 380px;
---foreground-y: 35px;
-}
+  .hero {
+    height: 380px;
+    --foreground-y: 35px;
+  }
 
-
-.foreground-image {
-max-height: 55%;
+  .foreground-image {
+    max-height: 55%;
+  }
 }
-}
-
 
 .hero {
-position: relative;
-height: 520px;
-overflow: hidden;
+  position: relative;
+  height: 520px;
+  overflow: hidden;
 
-
-/* Primary control for the image's Y position.
+  /* Primary control for the image's Y position.
 Larger value = image sits higher (because we anchor from bottom). */
---foreground-y: 80px;
+  --foreground-y: 80px;
 }
-
 
 /* Background SVG */
 .scene {
-width: 100%;
-height: 100%;
-display: block;
+  width: 100%;
+  height: 100%;
+  display: block;
 }
-
 
 /* Foreground image layered above the SVG */
 .foreground-image {
-position: absolute;
-left: 50%;
-bottom: var(--foreground-y);
-transform: translateX(-50%);
-z-index: 10;
+  position: absolute;
+  left: 50%;
+  bottom: var(--foreground-y);
+  transform: translateX(-50%);
+  z-index: 10;
 
+  /* Keep image proportional */
+  max-height: 75%;
+  width: auto;
+  height: auto;
 
-/* Keep image proportional */
-max-height: 75%;
-width: auto;
-height: auto;
-
-
-/* Prevent accidental selection/drag for background-like usage */
-user-select: none;
--webkit-user-drag: none;
+  /* Prevent accidental selection/drag for background-like usage */
+  user-select: none;
+  -webkit-user-drag: none;
 }
-
 
 /* Media queries */
 @media (max-width: 1024px) {
-.hero {
-height: 460px;
---foreground-y: 60px;
-}
+  .hero {
+    height: 460px;
+    --foreground-y: 60px;
+  }
 
-
-.foreground-image {
-max-height: 70%;
+  .foreground-image {
+    max-height: 70%;
+  }
 }
-}
-
 
 @media (max-width: 768px) {
-.hero {
-height: 420px;
---foreground-y: 45px;
-}
+  .hero {
+    height: 420px;
+    --foreground-y: 45px;
+  }
 
-
-.foreground-image {
-max-height: 62%;
+  .foreground-image {
+    max-height: 62%;
+  }
 }
-}
-
 
 @media (max-width: 480px) {
-.hero {
-height: 380px;
---foreground-y: 35px;
-}
+  .hero {
+    height: 380px;
+    --foreground-y: 35px;
+  }
 
-
-.foreground-image {
-max-height: 55%;
-}
+  .foreground-image {
+    max-height: 55%;
+  }
 }

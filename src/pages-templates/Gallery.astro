@@ -13,17 +13,14 @@ interface Props {
 const { currentLocale: currentLocaleProp } = Astro.props;
 const currentLocale = (currentLocaleProp ?? Astro.currentLocale ?? defaultLocale) as Locale;
 const basePath =
-  import.meta.env.BASE_URL === '/'
-    ? ''
-    : import.meta.env.BASE_URL.replace(/\/$/, '');
+  import.meta.env.BASE_URL === '/' ? '' : import.meta.env.BASE_URL.replace(/\/$/, '');
 const normalizedPathname =
   basePath && Astro.url.pathname.startsWith(basePath)
     ? Astro.url.pathname.slice(basePath.length) || '/'
     : Astro.url.pathname;
 const localePattern = new RegExp(`^/(${locales.join('|')})(?=/|$)`);
 const pathWithoutLocale = normalizedPathname.replace(localePattern, '') || '/';
-const pathParam =
-  pathWithoutLocale === '/' ? undefined : pathWithoutLocale.replace(/^\/+/, '');
+const pathParam = pathWithoutLocale === '/' ? undefined : pathWithoutLocale.replace(/^\/+/, '');
 const alternateLocale: Locale = currentLocale === 'de' ? 'en' : 'de';
 const alternateLocaleHref = getRelativeLocaleUrl(alternateLocale, pathParam);
 const homeContent = getStrings(currentLocale).home;
@@ -35,7 +32,7 @@ const sectionLinks = getNavLinks(sections, homeHref);
 const links = [{ label: homeContent.sectionGalleryLabel, href: galleryHref }, ...sectionLinks];
 
 const photoEntries = Object.entries(
-  import.meta.glob('../assets/photos/*.{avif,jpg,jpeg,png,webp}', { eager: true })
+  import.meta.glob('../assets/photos/*.{avif,jpg,jpeg,png,webp}', { eager: true }),
 );
 type ImageModule = { src: string; width: number; height: number };
 const photos = photoEntries
@@ -58,32 +55,33 @@ const photos = photoEntries
   }}
   currentLocale={currentLocale}
 >
-<NavBar
-        links={links}
-        homeHref={homeHref}
-        calendarHref={calendarHref}
-        alternateLocaleHref={alternateLocaleHref}
-        bookNowLabel={homeContent.navBookNowLabel}
-        languageToggleLabel={homeContent.navLanguageToggleLabel}
-        languageToggleAria={homeContent.navLanguageToggleAria}
-      />
+  <NavBar
+    links={links}
+    homeHref={homeHref}
+    calendarHref={calendarHref}
+    alternateLocaleHref={alternateLocaleHref}
+    bookNowLabel={homeContent.navBookNowLabel}
+    languageToggleLabel={homeContent.navLanguageToggleLabel}
+    languageToggleAria={homeContent.navLanguageToggleAria}
+  />
   <section class="min-h-screen bg-[#fff9ee] text-slate-900">
     <div class="mx-auto w-full max-w-none space-y-10 px-6 lg:px-12">
-
       <p class="section-eyebrow">{homeContent.sectionGalleryLabel}</p>
       <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {photos.map((photo) => (
-          <figure class="overflow-hidden rounded-3xl bg-white shadow-lg">
-            <img
-              src={photo.image.src}
-              width={photo.image.width}
-              height={photo.image.height}
-              alt={photo.alt}
-              loading="lazy"
-              class="h-full w-full object-cover"
-            />
-          </figure>
-        ))}
+        {
+          photos.map((photo) => (
+            <figure class="overflow-hidden rounded-3xl bg-white shadow-lg">
+              <img
+                src={photo.image.src}
+                width={photo.image.width}
+                height={photo.image.height}
+                alt={photo.alt}
+                loading="lazy"
+                class="h-full w-full object-cover"
+              />
+            </figure>
+          ))
+        }
       </div>
     </div>
   </section>

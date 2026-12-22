@@ -5,10 +5,7 @@ type NavLink = {
   href: string;
 };
 
-export const getNavLinks = (
-  sections: HomeSection[],
-  homeHref: string
-): NavLink[] =>
+export const getNavLinks = (sections: HomeSection[], homeHref: string): NavLink[] =>
   sections.map((section) => ({
     label: section.label,
     href: `${homeHref}#${section.id}`,
