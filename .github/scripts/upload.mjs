@@ -17,8 +17,8 @@ assert.ok(
     : env.GITHUB_EVENT_NAME === 'push' && env.GITHUB_REF === 'refs/heads/' + env.PREVIEW_BRANCH,
 );
 const origin = 'https://vp-' + site + '-' + (pr ? 'pr' : 'main') + '.vibeperform.workers.dev';
-const root = await fs.realpath(process.argv[2] || 'dist');
-assert.ok(root.startsWith(process.cwd() + path.sep));
+const root = await fs.realpath('preview-site');
+assert.equal(root, path.join(process.cwd(), 'preview-site'));
 const files = {};
 const chunks = [];
 let total = 0;
