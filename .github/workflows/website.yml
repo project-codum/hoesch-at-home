@@ -7,7 +7,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: website-${{ github.event_name }}-${{ github.ref }}
+  group: website-${{ github.event_name }}-${{ github.ref }}-${{ github.run_attempt }}
   cancel-in-progress: true
 jobs:
   checks:
@@ -41,7 +41,7 @@ jobs:
           BASE_PATH="/" SITE_URL="https://stay.hoeschathome.de" npm run build
           test -s dist/index.html
           grep -Fq '/_astro/' dist/index.html
-          npm run build
+          grep -Fq 'https://stay.hoeschathome.de' dist/index.html
       - name: Hand off static files for the exact run
         if: >-
           (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
