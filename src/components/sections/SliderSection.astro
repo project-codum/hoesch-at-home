@@ -14,7 +14,7 @@ interface Props {
 const { id = 'section-slider', currentLocale, content } = Astro.props;
 const galleryHref = getRelativeLocaleUrl(currentLocale, 'galerie');
 const photoEntries = Object.entries(
-  import.meta.glob('../../assets/slider/*.{avif,jpg,jpeg,png,webp}', { eager: true })
+  import.meta.glob('../../assets/slider/*.{avif,jpg,jpeg,png,webp}', { eager: true }),
 );
 type ImageModule = { src: string; width: number; height: number };
 const photos = photoEntries

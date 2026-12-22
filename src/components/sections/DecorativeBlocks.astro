@@ -31,19 +31,25 @@ const headingId = 'amenities-heading';
         <div class="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
           <div class="space-y-5">
             <p class="section-eyebrow text-[#fff9ec]">{content.sectionAmenitiesLabel}</p>
-            <h2 id={headingId} class="section-title text-[#fff9ec]">{content.sectionAmenitiesHeading}</h2>
+            <h2 id={headingId} class="section-title text-[#fff9ec]">
+              {content.sectionAmenitiesHeading}
+            </h2>
             <p class="section-body text-[#fff9ec]">{content.sectionAmenitiesBody}</p>
             <ul class="grid gap-3 text-base text-[#fff9ec] sm:grid-cols-2">
-              {content.sectionAmenitiesList.map((item) => (
-                <li class="inline-flex items-center gap-2">
-                  <span class="amenities-dot bg-current" aria-hidden="true"></span>
-                  <span>{item}</span>
-                </li>
-              ))}
+              {
+                content.sectionAmenitiesList.map((item) => (
+                  <li class="inline-flex items-center gap-2">
+                    <span class="amenities-dot bg-current" aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))
+              }
             </ul>
           </div>
-          <div class="lg:justify-self-end lg:max-w-xl">
-            <figure class="image-overlay ml-auto w-[96%] overflow-hidden rounded-3xl bg-white/10 p-3 shadow-xl">
+          <div class="lg:max-w-xl lg:justify-self-end">
+            <figure
+              class="image-overlay ml-auto w-[96%] overflow-hidden rounded-3xl bg-white/10 p-3 shadow-xl"
+            >
               <img
                 src={piano.src}
                 width={piano.width}
@@ -70,12 +76,14 @@ const headingId = 'amenities-heading';
           <h2 class="section-title">{content.sectionEnvironmentHeading}</h2>
           <p class="section-body">{content.sectionEnvironmentBody}</p>
           <ul class="grid gap-2 text-sm sm:grid-cols-2 sm:text-base">
-            {content.sectionEnvironmentHighlights.map((item) => (
-              <li class="flex items-start gap-2">
-                <span class="amenities-dot mt-2 shrink-0 bg-current" aria-hidden="true"></span>
-                <span>{item}</span>
-              </li>
-            ))}
+            {
+              content.sectionEnvironmentHighlights.map((item) => (
+                <li class="flex items-start gap-2">
+                  <span class="amenities-dot mt-2 shrink-0 bg-current" aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))
+            }
           </ul>
         </div>
       </div>
@@ -90,8 +98,10 @@ const headingId = 'amenities-heading';
     <div class="relative z-10">
       <div class="container-responsive py-16 lg:py-24">
         <div class="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
-          <div class="lg:justify-self-start lg:max-w-xl">
-            <figure class="image-overlay ml-auto w-[96%] overflow-hidden rounded-3xl bg-white/10 p-3 shadow-xl">
+          <div class="lg:max-w-xl lg:justify-self-start">
+            <figure
+              class="image-overlay ml-auto w-[96%] overflow-hidden rounded-3xl bg-white/10 p-3 shadow-xl"
+            >
               <img
                 src={chicken.src}
                 width={chicken.width}
@@ -107,12 +117,14 @@ const headingId = 'amenities-heading';
             <h2 class="section-title text-[#fff9ec]">{content.sectionOutdoorHeading}</h2>
             <p class="section-body text-[#fff9ec]">{content.sectionOutdoorBody}</p>
             <ul class="grid gap-2 text-sm sm:grid-cols-2 sm:text-base">
-              {content.sectionOutdoorHighlights.map((item) => (
-                <li class="flex items-start gap-2">
-                  <span class="amenities-dot mt-2 shrink-0 bg-current" aria-hidden="true"></span>
-                  <span>{item}</span>
-                </li>
-              ))}
+              {
+                content.sectionOutdoorHighlights.map((item) => (
+                  <li class="flex items-start gap-2">
+                    <span class="amenities-dot mt-2 shrink-0 bg-current" aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))
+              }
             </ul>
           </div>
         </div>
@@ -131,12 +143,14 @@ const headingId = 'amenities-heading';
           <h2 class="section-title text-[#fff9ec]">{content.sectionPhilosophyHeading}</h2>
           <p class="section-body text-[#fff9ec]">{content.sectionPhilosophyBody}</p>
           <ul class="grid gap-2 text-sm sm:grid-cols-2 sm:text-base">
-            {content.sectionPhilosophyHighlights.map((item) => (
-              <li class="flex items-start gap-2">
-                <span class="amenities-dot mt-2 shrink-0 bg-current" aria-hidden="true"></span>
-                <span>{item}</span>
-              </li>
-            ))}
+            {
+              content.sectionPhilosophyHighlights.map((item) => (
+                <li class="flex items-start gap-2">
+                  <span class="amenities-dot mt-2 shrink-0 bg-current" aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))
+            }
           </ul>
         </div>
       </div>

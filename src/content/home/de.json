@@ -73,14 +73,8 @@
   ],
   "heroEyebrow": "Zwischen Stadt und Alpen",
   "heroHeadline": "Dein Zuhause in Oberbayern",
-  "heroBody": [
-    "Für alle, die Stadt, Land, Fluss, Berg und See mögen."
-  ],
-  "heroFeatures": [
-    "Bis zu 8 Gäste",
-    "3 Schlafzimmer, 2 Bäder",
-    "Wohnbereich mit Schlafcouch"
-  ],
+  "heroBody": ["Für alle, die Stadt, Land, Fluss, Berg und See mögen."],
+  "heroFeatures": ["Bis zu 8 Gäste", "3 Schlafzimmer, 2 Bäder", "Wohnbereich mit Schlafcouch"],
   "heroPrimaryCtaLabel": "Buchungsanfrage senden",
   "heroPrimaryCtaHref": "#",
   "heroSecondaryCtaLabel": "Mehr erfahren",

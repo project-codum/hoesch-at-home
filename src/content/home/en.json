@@ -73,14 +73,8 @@
   ],
   "heroEyebrow": "Between city and Alps",
   "heroHeadline": "Your home in Upper Bavaria",
-  "heroBody": [
-    "For everyone who loves city, countryside, river, mountain, and lake."
-  ],
-  "heroFeatures": [
-    "Up to 8 guests",
-    "3 bedrooms, 2 bathrooms",
-    "Living area with sofa bed"
-  ],
+  "heroBody": ["For everyone who loves city, countryside, river, mountain, and lake."],
+  "heroFeatures": ["Up to 8 guests", "3 bedrooms, 2 bathrooms", "Living area with sofa bed"],
   "heroPrimaryCtaLabel": "Send booking inquiry",
   "heroPrimaryCtaHref": "#",
   "heroSecondaryCtaLabel": "Learn more",
